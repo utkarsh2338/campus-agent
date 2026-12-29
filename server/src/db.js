@@ -1,9 +1,7 @@
 import mongoose from 'mongoose';
 import { config } from './config.js';
 
-// Two separate connections, because real booking services would not
-// share a database with the agent. Define each model on the connection
-// it belongs to, for example: agentConn.model('Event', eventSchema)
+
 export async function connectDatabases(uri = config.mongoUri) {
   const options = { serverSelectionTimeoutMS: 5000 };
 
