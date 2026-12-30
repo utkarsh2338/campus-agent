@@ -1,10 +1,10 @@
 # Campus event booking agent
 
-This agent books a room, a projector and catering for a campus event. If it can't get all three within the budget, it gives back whatever it already booked and says why. If the process dies halfway, it picks up from where it stopped without booking anything twice.
+This is capus event booking agent which books a room, a projector and catering for campus event. If it can't get all of them within the budget, it gives back everything it booked with reason. If in-between the process dies it will pick everything where it left before.
 
-Built with MongoDB, Express, React and Node. The three booking services are fake ones I wrote for this project.
+Built with MongoDB, Express, React and Node. The room, projector and catering services are simulated. They stand in for real booking systems, with fixed sample prices.
 
-## Running it
+## How to Run this
 
 You need Node 22.12 or newer and a MongoDB server (local or Atlas).
 
@@ -28,38 +28,8 @@ npm run dev
 
 Then open http://localhost:5173.
 
-To run the tests, use `npm test` inside `server`. They start their own temporary MongoDB, so your data isn't touched.
 
-## Things to try
 
-Run these inside `server`. Stop the dev server first, because it shouldn't run at the same time as `resume.js`.
-
-A normal booking, which ends as CONFIRMED:
-
-```
-node scripts/run-event.js --date 2027-03-01
-```
-
-Catering says no, so the room and projector are released:
-
-```
-node scripts/run-event.js --date 2027-03-02 --faults catering:reject
-```
-
-The room can't be released either, so it goes on the staff report:
-
-```
-node scripts/run-event.js --date 2027-03-03 --faults "catering:reject,room:release-fail"
-```
-
-Crash right after the room is booked, then continue:
-
-```
-node scripts/run-event.js --date 2027-03-04 --crash-at room:after-service
-node scripts/resume.js
-```
-
-Use a new date if you repeat one. Otherwise the cheaper room may already be taken and the event can go over budget.
 
 ## Design decisions
 
