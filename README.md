@@ -28,8 +28,38 @@ npm run dev
 
 Then open http://localhost:5173.
 
+To run the tests, use `npm test` inside `server`. They start their own temporary MongoDB, so your data isn't touched.
 
+## Things to try
 
+Run these inside `server`. Stop the dev server first, because it shouldn't run at the same time as `resume.js`.
+
+A normal booking, which ends as CONFIRMED:
+
+```
+node scripts/run-event.js --date 2027-03-01
+```
+
+Catering says no, so the room and projector are released:
+
+```
+node scripts/run-event.js --date 2027-03-02 --faults catering:reject
+```
+
+The room can't be released either, so it goes on the staff report:
+
+```
+node scripts/run-event.js --date 2027-03-03 --faults "catering:reject,room:release-fail"
+```
+
+Crash right after the room is booked, then continue:
+
+```
+node scripts/run-event.js --date 2027-03-04 --crash-at room:after-service
+node scripts/resume.js
+```
+
+Use a new date if you repeat one. Otherwise the cheaper room may already be taken and the event can go over budget.
 
 ## Design decisions
 
