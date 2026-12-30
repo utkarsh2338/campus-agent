@@ -1,7 +1,5 @@
 import dotenv from 'dotenv';
 
-// Values already set in the environment win over .env, so a test can
-// start the agent as a child process with its own MONGO_URI.
 dotenv.config({ quiet: true });
 
 export const config = {

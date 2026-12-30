@@ -1,0 +1,1 @@
+export class CannotComplete extends Error { }
