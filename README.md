@@ -28,8 +28,6 @@ npm run dev
 
 Then open http://localhost:5173.
 
-To run the tests, use `npm test` inside `server`. They start their own temporary MongoDB, so your data isn't touched.
-
 ## Design decisions
 
 **Save first, then call.** Each booking is saved as PENDING before the service is called. After a crash, PENDING means "this may or may not have gone through".
