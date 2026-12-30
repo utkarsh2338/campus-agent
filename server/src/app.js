@@ -1,15 +1,13 @@
 import express from 'express';
+import { createEventRoutes } from './routes/events.js';
 
-// Builds the Express app without starting it.
-export function createApp() {
+export function createApp(agent) {
   const app = express();
   app.use(express.json());
 
   app.get('/api/health', (req, res) => {
     res.json({ ok: true });
   });
-
-  // TODO (Step 9): mount your event routes from src/routes here.
-
+  app.use('/api', createEventRoutes(agent));
   return app;
 }

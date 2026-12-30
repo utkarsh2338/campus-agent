@@ -1,14 +1,17 @@
 import { config } from './config.js';
 import { connectDatabases } from './db.js';
 import { createApp } from './app.js';
+import { createAgent } from './agent/createAgent.js';
+import { resumeAll } from './agent/resume.js';
 
 try {
-  await connectDatabases();
+  const databases = await connectDatabases();
   console.log('Connected to MongoDB');
+  const agent = await createAgent(databases);
+  const resumed = await resumeAll(agent);
+  console.log(`Resumed ${resumed.length} event(s)`);
 
-  // TODO (Step 9): resume unfinished events here.
-
-  createApp().listen(config.port, (error) => {
+  createApp(agent).listen(config.port, (error) => {
     if (error) {
       console.error('Could not start the server:', error.message);
       process.exit(1);
@@ -16,6 +19,6 @@ try {
     console.log(`Server running on http://localhost:${config.port}`);
   });
 } catch (error) {
-  console.error('Could not connect to MongoDB:', error.message);
+  console.error('Could not start the server:', error.message);
   process.exit(1);
 }
