@@ -11,6 +11,7 @@ export async function createServices(conn, faults = []) {
 
     return {
         room: createBookingService('room', models, faults),
+        projector: createBookingService('projector', models, faults),
         catering: createBookingService('catering', models, faults),
     };
 }

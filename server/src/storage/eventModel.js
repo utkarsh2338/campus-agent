@@ -32,6 +32,7 @@ const eventSchema = new Schema(
         },
         callsUsed: { type: Number, default: 0 },
         searchResults: Schema.Types.Mixed,
+        plan: Schema.Types.Mixed,
         bookings: [bookingSchema],
         reason: String,
     },
