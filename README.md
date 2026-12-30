@@ -51,3 +51,11 @@ To run the tests, use `npm test` inside `server`. They start their own temporary
 - **Running several copies of the agent.** Two copies could pick up the same event. That would need a lock on each event.
 - **Login and user roles.** Anyone who can open the page can book.
 - **Closing staff follow-ups.** The report shows what to release by hand, but there is no button to mark it as done.
+
+## What I left out
+
+- **A language model.** Picking the cheapest option didn't need one, so I spent the time on crash handling.
+- **Trying another option.** If a booking is rejected, the event is cancelled. It doesn't try a second room.
+- **Running several copies of the agent.** Two copies could pick up the same event. That would need a lock on each event.
+- **Login and user roles.** Anyone who can open the page can book.
+- **Closing staff follow-ups.** The report shows what to release by hand, but there is no button to mark it as done.
